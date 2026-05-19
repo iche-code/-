@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+
+<meta name="description" content="Сайт практичних робіт з HTML, CSS та JavaScript. Адаптивний веб-інтерфейс із сучасним дизайном.">
+
+<meta name="keywords" content="HTML, CSS, JavaScript, веб-розробка, практичні роботи, frontend">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Практичні роботи | Frontend</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ПЛАВНИЙ SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ДИЗАЙН-СИСТЕМА */
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #1e293b;
+  --background-color: #0f172a;
+  --text-color: #ffffff;
+
+  --spacing-xs: 5px;
+  --spacing-sm: 10px;
+  --spacing-md: 20px;
+  --spacing-lg: 40px;
+
+  --font-main: 'Open Sans', sans-serif;
+}
+
+/* СВІТЛА ТЕМА */
+body.light {
+  --background-color: #ffffff;
+  --text-color: #000000;
+  --secondary-color: #d1d5db;
+}
+
+/* BODY */
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: 0.3s;
+}
+
+/* МЕНЮ */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--secondary-color);
+}
+
+nav li {
+  padding: var(--spacing-sm);
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ЗАГОЛОВКИ */
+h1 { 
+  font-size: 32px; 
+  margin-bottom: var(--spacing-md); 
+}
+
+h2 { font-size: 28px; }
+h3 { font-size: 24px; }
+h4 { font-size: 20px; }
+h5 { font-size: 18px; }
+h6 { font-size: 16px; }
+
+/* КАРТКИ */
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: var(--spacing-md);
+  background: #222;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 10px;
+}
+
+/* КНОПКИ */
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* ЗОБРАЖЕННЯ */
+img {
+  width: 200px;
+  margin: var(--spacing-md) 0;
+  border-radius: 10px;
+}
+
+/* ФОРМА */
+input,
+textarea {
+  padding: var(--spacing-sm);
+  border-radius: 5px;
+  border: none;
+  font-family: var(--font-main);
+  font-size: 16px;
+}
+
+/* АНІМАЦІЯ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .projects {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    width: 45%;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+
+  .card {
+    width: 22%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Меню -->
+<nav>
+  <ul>
+    <li><a href="#home">Головна</a></li>
+    <li><a href="#projects">Практичні</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+</nav>
+
+<!-- КНОПКА ТЕМИ -->
+<div style="margin-top: 20px;">
+  <button id="themeToggle">Перемкнути тему</button>
+</div>
+
+<!-- ГОЛОВНА -->
+<h1 id="hero">Ім’я користувача: Чернявка Ігор</h1>
+
+<p>
+  Ласкаво просимо на сторінку практичних робіт з HTML, CSS та JavaScript
+</p>
+
+<button id="changeTextBtn">Змінити текст</button>
+
+<br>
+
+<img src="avatar.jpg" alt="Фото користувача" loading="lazy">
+
+<!-- ПРАКТИЧНІ -->
+<div id="projects" class="projects fade-in"></div>
+
+<!-- КОНТАКТИ -->
+<div id="contact"
+class="fade-in"
+style="padding: 40px; max-width: 500px; margin: auto; background: var(--secondary-color); border-radius: 10px; color: var(--text-color);">
+
+  <h2>Зв'яжіться зі мною</h2>
+
+  <p>
+    Email:
+    <a href="mailto:i.chernyavka@e-u.edu.ua"
+    style="color: var(--text-color);">
+      i.chernyavka@e-u.edu.ua
+    </a>
+  </p>
+
+  <form action="#"
+  method="post"
+  style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+
+    <!-- ІМ'Я -->
+    <label for="name">Ім’я:</label>
+
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Введіть ваше ім’я"
+      required
+    >
+
+    <!-- EMAIL -->
+    <label for="email">Email:</label>
+
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="example@mail.com"
+      required
+      pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+    >
+
+    <!-- ПОВІДОМЛЕННЯ -->
+    <label for="message">Повідомлення:</label>
+
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Ваше повідомлення"
+      required
+      style="min-height: 120px;"
+    ></textarea>
+
+    <!-- КНОПКА -->
+    <button type="submit">
+      Відправити
+    </button>
+
+  </form>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

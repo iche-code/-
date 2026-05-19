@@ -1,0 +1,28 @@
+/* Hero-секція */
+.hero {
+    display: flex;            /* Flexbox для фото + текст */
+    justify-content: center;  /* вирівнювання по горизонталі */
+    align-items: center;      /* вирівнювання по вертикалі */
+    gap: 20px;                /* відстань між фото і текстом */
+    padding: 40px 20px;
+    background-color: #ecf0f1;
+}
+
+.hero img {
+    border-radius: 10px;
+}
+
+.hero-text h1 {
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+}
+
+.hero-text p {
+    margin: 0;
+    color: #34495e;
+}
+body.light {
+  --background-color: #ffffff;
+  --text-color: #000000;
+  --secondary-color: #e5e7eb;
+}
